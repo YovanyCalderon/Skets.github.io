@@ -1,0 +1,236 @@
+:root {
+  --bg-main: #0b0b0f;
+  --bg-sidebar: #050507;
+  --bg-card: #0f1115;
+  --text-main: #e5e7eb;
+  --accent: #3b82f6;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+/* BODY */
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden; /* correcto: evita scroll del fondo */
+}
+
+/* ================= PRELOADER ================= */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: grid;
+  place-items: center;
+  z-index: 2000;
+  transition: opacity .5s ease;
+}
+#preloader.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #1f2933;
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ================= BIENVENIDA ================= */
+.welcome {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, rgba(15,15,20,.95), rgba(0,0,0,.98));
+  z-index: 1500;
+  animation: welcomeFade 3s ease forwards;
+  pointer-events: none;
+}
+
+.welcome h1 {
+  font-size: 3rem;
+  letter-spacing: 2px;
+  color: var(--accent);
+  animation: welcomeText 1.5s ease forwards;
+}
+
+.welcome p {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  opacity: 0.85;
+  animation: welcomeText 1.5s ease forwards;
+  animation-delay: .2s;
+}
+
+@keyframes welcomeText {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcomeFade {
+  0%   { opacity: 0; }
+  15%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* ================= BOTÓN MÓVIL ================= */
+.menu-btn {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 20px;
+  z-index: 1200;
+  cursor: pointer;
+}
+
+/* ================= OVERLAY ================= */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+  z-index: 998;
+}
+
+.overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+  width: 260px;
+  background: var(--bg-sidebar);
+  padding: 30px 20px;
+  transition: .35s ease;
+}
+
+.sidebar h2 {
+  color: var(--accent);
+  margin-bottom: 25px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: .25s;
+}
+
+.sidebar li:hover,
+.sidebar li.active {
+  background: #111827;
+}
+
+/* ================= CONTENT ================= */
+.content {
+  flex: 1;
+  height: 100vh;              /* CLAVE */
+  overflow-y: auto;           /* SCROLL AQUÍ */
+  padding: 40px;
+  animation: fadeIn .6s ease;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+/* ================= GRID ================= */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* ================= VIDEO CARD ================= */
+.video-card {
+  background: var(--bg-card);
+  padding: 10px;
+  border-radius: 14px;
+  animation: slideUp .5s ease forwards;
+  opacity: 0;
+}
+
+.video-card iframe {
+  width: 100%;
+  height: 200px;
+  border-radius: 10px;
+  border: none;
+}
+
+/* ================= ANIMACIONES ================= */
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: -100%;
+    top: 0;
+    height: 100%;
+    z-index: 999;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .content {
+    padding: 80px 20px;
+  }
+}
