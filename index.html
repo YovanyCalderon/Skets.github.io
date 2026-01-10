@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <link rel="icon" href="./{1B443C9D-4AF6-4561-A227-77CF83638B34}.png">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title> Skets</title>
+  <title>Skets</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,11 +13,12 @@
   <div id="preloader">
     <div class="loader"></div>
   </div>
-<!-- BIENVENIDA -->
-<div class="welcome">
-  <h1>Bienvenido</h1>
-  <p>Skets &copy; 2024-2026 Yovany</p> 
-</div>
+
+  <!-- BIENVENIDA -->
+  <div class="welcome">
+    <h1>Bienvenido</h1>
+    <p>Skets &copy; 2024-2026 Yovany</p> 
+  </div>
 
   <!-- BOTÓN MÓVIL -->
   <button class="menu-btn" onclick="toggleMenu()">☰</button>
@@ -30,6 +32,7 @@
       <li onclick="loadCategory('python', this)">Matemáticas</li>
       <li onclick="loadCategory('java', this)">Idiomas</li>
       <li onclick="loadCategory('otros', this)">Otros</li>
+      <li onclick="loadCategory('recursos', this)">Recursos</li>
     </ul>
   </aside>
 
@@ -37,6 +40,7 @@
   <main class="content">
     <h1 id="category-title">Programación Full</h1>
     <div id="video-container" class="video-grid"></div>
+    <div id="resources-container" class="video-grid"></div>
   </main>
 
   <script src="app.js"></script>
